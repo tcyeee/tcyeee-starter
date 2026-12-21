@@ -1,88 +1,75 @@
-# TikTok 视频播放量批量查询工具
+# tcyeee-starter
 
-一个可通过网址访问的工具：用户上传指定格式的 Excel 视频列表后，系统自动批量查询该批视频“当次”的最新播放量，在线查看明细与汇总，并支持结果下载。
+用一条 Node.js 命令生成全栈应用、前端站点或后端服务。保留 React 19、Vite、Tailwind CSS、常用 UI 组件，以及 Kotlin、Spring Boot 4 和 Gradle Wrapper。启动无需数据库、密钥或外部服务。
 
-详细任务书见 [TODO.md](./TODO.md)。
+## 快速开始
 
-## 项目用途
+准备 Git 和 Node.js 22.12+（推荐 22 LTS 或 24 LTS）。生成器仅使用 Node.js 内置模块，无需先安装依赖。两种方式任选一种。
 
-招聘方会提供一份包含 264 条 TikTok 视频记录的 Excel（字段：达人昵称、达人ID、视频信息、视频ID、发布时间、VV）。本项目需要：
+### 方式一 · 在 GitHub 上创建新仓库
 
-1. 接收同结构的 `.xlsx` 文件上传（不依赖固定文件名、行顺序或写死的视频列表）。
-2. 对文件中的每条视频发起实时查询，获取“本次”的最新播放量（不能回显原表 VV 或上次结果）。
-3. 在 30 分钟内完成整批（264 条）的查询、展示与可导出结果的生成。
-4. 为每条记录准确标注查询结果：
-   - 成功取得播放量；
-   - 已确认下架／删除／私密等不可用状态；
-   - 抓取失败／原因未确认。
-5. 在页面上展示本批次的汇总信息（输入总数、成功数、不可用数、失败数、成功播放量总和、起止时间与耗时）。
-6. 支持将本批次结果导出为 CSV 或 `.xlsx`，且导出内容与页面展示的明细完全一致，达人ID／视频ID（19 位文本）需完整保留，不丢失精度、不被截断或转换为科学计数法。
-
-完整的验收口径、异常分类标准和交付条件，以 [TODO.md](./TODO.md) 为准。
-
-## 技术栈
-
-- **前端**：React 19 + Vite（`frontend/`）
-- **后端**：Spring Boot 4 + Kotlin（`backend/`）
-- **部署**：自建服务器，相关脚本/配置见 `deploy/`
-
-## 目录结构
-
-```
-.
-├── TODO.md        # 任务书：需求、验收标准与交付条件
-├── frontend/       # React + Vite 前端，提供上传、查询进度、明细与汇总展示、下载入口
-├── backend/        # Spring Boot (Kotlin) 后端，负责 Excel 解析、批量查询调度与结果导出
-└── deploy/         # 部署相关配置
-```
-
-## 开发
-
-### 前端
+1. 打开 [Use this template → Create a new repository](https://github.com/tcyeee/tcyeee-starter/generate)，填写新仓库名，例如 `my-app`。
+2. **只复制默认分支 `main`，不要勾选 Include all branches**。旧 `prod` 分支含有历史业务代码和生产部署流程。
+3. 克隆自己的新仓库，将下面的 `YOUR_ACCOUNT` 换成实际账号。**首次安装依赖、构建或创建本地配置之前**，在干净的仓库根目录执行一次初始化。
 
 ```bash
-cd frontend
-npm install
-npm run dev
+git clone https://github.com/YOUR_ACCOUNT/my-app.git
+cd my-app
+node create.mjs my-app fullstack --in-place
+git status --short
 ```
+
+将 `fullstack` 换为 `frontend` 或 `backend` 即可选择单端。原地初始化会改写 README 和项目名，移除未选模块、生成器和生成器测试，保留新仓库的 Git 历史和远端。检查后自行提交。若检测到已修改、已暂存、未跟踪或被忽略的文件，脚本会拒绝执行。用 `git status --ignored` 检查，或改用方式二。
+
+### 方式二 · 在本地反复生成项目
+
+在同一父目录下运行下面的命令。只需下载一次模板，之后可任选一条生成命令。
+
+```bash
+git clone --depth 1 --single-branch --branch main https://github.com/tcyeee/tcyeee-starter.git
+node tcyeee-starter/create.mjs my-app fullstack
+node tcyeee-starter/create.mjs landing-page frontend
+node tcyeee-starter/create.mjs order-api backend
+```
+
+默认生成到当前目录下同名的新文件夹，拒绝覆盖已有文件或目录。只复制所选工程文件，生成独立的中文 README，不复制 Git 历史、依赖、本地配置或部署流程。
+
+| 类型 | 生成内容 | 运行环境 |
+| --- | --- | --- |
+| `fullstack`（默认） | `frontend/` 和 `backend/`，含连接检查和 Vite 开发代理 | Node.js、pnpm、JDK 21 |
+| `frontend` | 仅前端，无 API 请求或代理 | Node.js、pnpm |
+| `backend` | 仅后端，含 HTTP 接口和集成测试 | JDK 21 |
+
+项目名最长 64 个字符，以小写英文字母开头，可用小写字母、数字和分隔词的单个连字符。它会写入前端包名、页面标题、Gradle 项目名与 Spring 应用名。Kotlin 包名默认 `com.example.app`。
+
+## 启动与验证
+
+以下命令从**生成的项目根目录**执行。全栈项目分别开两个终端，单端项目只需对应的步骤。首次安装和 Gradle 构建需要联网。
 
 ### 后端
 
 ```bash
 cd backend
+./gradlew test bootJar
 ./gradlew bootRun
 ```
 
-> 当前仓库为初始化脚手架，尚未实现具体的查询、展示与导出逻辑。
+Windows 使用 `gradlew.bat`。访问 [GET /api/ping](http://localhost:3001/api/ping)，示例返回 `{"message":"pong","project":"my-app"}`。打包产物位于 `backend/build/libs/`。
 
-## 生产抓取代理
+### 前端
 
-后端通过 `YTDLP_PROXY` 环境变量配置 yt-dlp 代理。部署时，在服务器 `~/tikviews-release/.env` 中设置：
-
-```dotenv
-YTDLP_PROXY=http://<代理容器在后端网络中可访问的地址>:<端口>
+```bash
+cd frontend
+pnpm install --frozen-lockfile
+pnpm lint
+pnpm build
+pnpm dev
 ```
 
-若代理容器不在生产 Compose 创建的网络中，需先将其接入同一 Docker 网络，或使用服务器可从后端容器访问的地址。仅启动代理容器不会自动让后端使用它。后端重新创建后，抓取测试日志应显示“使用代理”。
+打开终端显示的地址（默认 http://localhost:5173 ）。全栈页面点击“检查连接”应显示后端的 `pong` 和项目名。编辑 `frontend/src/App.jsx` 开始开发，生产构建输出到 `frontend/dist/`。
 
-## 生产部署
+后端默认端口为 `3001`。如需修改，在启动两个服务前为两个终端设置相同的 `BACKEND_PORT`，例如 `export BACKEND_PORT=3101`。Vite 开发服务器负责将 `/api` 转发到后端，生产环境需自行配置同源转发。模板不自动部署。
 
-推送到 `prod` 分支即触发 `.github/workflows/deploy-prod.yml`：CI 构建前后端产物后，先打包上传到阿里云 OSS 并签发一个 1 小时有效的临时下载链接，再通过 SSH 让服务器拉取这个链接完成部署——这样 GitHub Actions Runner 到服务器之间只需要传一个很短的 URL，构建产物本身走 OSS 的网络，避免了直接用 SSH 长途传输大文件时的不稳定。部署完成后（无论成功还是失败）CI 会清理掉本次上传的 OSS 对象。
+## 维护模板
 
-需要在仓库 Secrets 中配置：
-
-- `SERVER_HOST` / `SERVER_USER` / `SERVER_SSH_KEY` / `SERVER_SSH_PORT`（可选，默认 22）：部署服务器的 SSH 信息。
-- `OSS_ACCESS_KEY_ID` / `OSS_ACCESS_KEY_SECRET`：阿里云 OSS 的 AccessKey，建议使用仅有该 Bucket 读写权限的子账号。
-- `OSS_BUCKET`：用于中转部署产物的 Bucket 名称。
-- `OSS_ENDPOINT`：Bucket 所在地域的 OSS 外网 Endpoint（例如 `oss-cn-hangzhou.aliyuncs.com`），需要能从 GitHub Actions 和部署服务器两侧访问。
-- `SERVERCHAN_SENDKEY`（可选）：配置后部署成功/失败会通过 Server 酱推送微信通知。
-
-建议额外在 OSS 控制台为 `deploy/tikviews/` 这个前缀配置一条 1~2 天后自动删除的生命周期规则，作为工作流清理步骤失败时的兜底。
-
-## 登录密码
-
-访问前端需要输入 4 位数字密码才能进入项目，密码通过后端 `APP_PASSWORD` 环境变量配置，默认值为 `1122`。部署时可在 `~/tikviews-release/.env` 中设置：
-
-```dotenv
-APP_PASSWORD=<4 位数字密码>
-```
+在模板根目录运行 `node --test create.test.mjs` 验证三种类型、输入校验和原地初始化保护。也可以直接在模板内按上面的步骤运行前后端，默认应用名为 `starter`。新增模板文件时同步更新 `create.mjs` 中的文件清单。

@@ -5,9 +5,8 @@ plugins {
 	id("io.spring.dependency-management") version "1.1.7"
 }
 
-group = "com.tikviews"
+group = "com.example"
 version = "0.0.1-SNAPSHOT"
-description = "TikTok 视频播放量批量查询工具 - 后端：负责 Excel 解析、批量播放量查询调度与结果导出"
 
 java {
 	toolchain {
@@ -21,12 +20,8 @@ repositories {
 
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
-	implementation("org.springframework.boot:spring-boot-starter-websocket")
-	implementation("org.springframework.boot:spring-boot-starter-jdbc")
-	runtimeOnly("org.xerial:sqlite-jdbc:3.50.3.0")
 	implementation("org.jetbrains.kotlin:kotlin-reflect")
 	implementation("tools.jackson.module:jackson-module-kotlin")
-	implementation("org.apache.poi:poi-ooxml:5.3.0")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")

@@ -1,1 +1,13 @@
 .DS_Store
+.context/
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+*.p12
+*.log
