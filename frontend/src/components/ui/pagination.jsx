@@ -1,7 +1,7 @@
 import { ChevronLeftIcon, ChevronRightIcon, ChevronsLeftIcon, ChevronsRightIcon, MoreHorizontalIcon } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
-import { buttonVariants } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 
 function Pagination({ className, ...props }) {
   return (
@@ -31,18 +31,14 @@ function PaginationItem({ ...props }) {
 
 function PaginationLink({ className, isActive, size = 'icon', ...props }) {
   return (
-    <button
+    <Button
       type="button"
       aria-current={isActive ? 'page' : undefined}
       data-slot="pagination-link"
       data-active={isActive}
-      className={cn(
-        buttonVariants({
-          variant: isActive ? 'outline' : 'ghost',
-          size,
-        }),
-        className
-      )}
+      variant={isActive ? 'outline' : 'ghost'}
+      size={size}
+      className={className}
       {...props}
     />
   )
